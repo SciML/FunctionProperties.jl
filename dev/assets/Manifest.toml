@@ -2,7 +2,7 @@
 
 julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "bf8c4ea2fef2c365f88cfa4b72181b3215af98cb"
+project_hash = "22a87c2a692fb5a8429c3e7013e7171262a5461a"
 
 [[deps.ANSIColoredPrinters]]
 git-tree-sha1 = "574baf8110975760d391c710b6341da1afa48d8c"
@@ -76,9 +76,9 @@ version = "1.11.0"
 
 [[deps.FunctionProperties]]
 deps = ["PrecompileTools"]
-path = "/home/runner/_work/FunctionProperties.jl/FunctionProperties.jl"
+path = "/home/runner/work/FunctionProperties.jl/FunctionProperties.jl"
 uuid = "f62d2435-5019-4c03-9749-2d4c77af0cbc"
-version = "1.2.0"
+version = "1.2.1"
 
 [[deps.Git]]
 deps = ["Git_LFS_jll", "Git_jll", "JLLWrappers", "NetworkOptions", "OpenSSH_jll"]
