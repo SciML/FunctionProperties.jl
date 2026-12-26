@@ -98,7 +98,6 @@ const LIMITED = 0x02
 # report the branch (memoizing them produced order-dependent false negatives), and `LIMITED`
 # depends on the remaining depth budget.
 function _hasbranching(@nospecialize(sig), seen, depth)
-    depth > RECURSION_LIMIT && return LIMITED
     r = _unwrap_wrapper(sig, seen, depth)
     r === nothing || return r
     sig in seen && return NOBRANCH
@@ -357,7 +356,6 @@ end
 # the depth budget (`LIMITED` is "could be branching"), or leaves a branch, so an inability to
 # fold never suppresses a genuine branch.
 function _const_refutes(@nospecialize(sig), argtypes, seen, depth)
-    depth > RECURSION_LIMIT && return false
     src = _const_infer_src(sig, argtypes)
     src isa Core.CodeInfo || return false
     return try
