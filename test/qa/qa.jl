@@ -1,4 +1,4 @@
-using SciMLTesting, FunctionProperties, JET, Test
+using SciMLTesting, FunctionProperties, JET
 
 # `hasbranching` is a compiler-introspection utility: it `code_typed`s `f` and scans the
 # resulting typed IR for value-dependent branches, and -- to fold branches that constant
