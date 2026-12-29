@@ -113,9 +113,8 @@ _wrt_indices(wrt::Colon, n) = ntuple(identity, n)
 _wrt_indices(wrt, n) = Tuple(Int.(collect(wrt)))
 
 # Certified upper bound on the real-arithmetic polynomial degree of `f` in the arguments selected
-# by `wrt`, or `_NOTPOLY` when no certificate can be produced (non-polynomial operations reached
-# non-constant values, the trace aborted, or `f` branches on values).
-function _degree_bound(f, args, wrt)
+# by `wrt`, or `_NOTPOLY` when no certificate within `max_degree` can be produced.
+function _degree_bound(f, args, wrt, max_degree)
     idx = _wrt_indices(wrt, length(args))
     all(i -> 1 <= i <= length(args), idx) || throw(ArgumentError("wrt index out of range"))
     d = try
@@ -124,7 +123,7 @@ function _degree_bound(f, args, wrt)
     catch
         _NOTPOLY
     end
-    d < _NOTPOLY || return _NOTPOLY
+    d <= max_degree || return _NOTPOLY
     # The trace certifies the executed path; `hasbranching` certifies it is the only path.
     return hasbranching(f, args...) ? _NOTPOLY : d
 end
@@ -153,7 +152,7 @@ false
 ```
 """
 function islinear(f, x...; wrt = 1)
-    return _degree_bound(f, x, wrt) <= 1
+    return _degree_bound(f, x, wrt, 1) <= 1
 end
 
 """
@@ -174,7 +173,7 @@ false
 ```
 """
 function isquadratic(f, x...; wrt = 1)
-    return _degree_bound(f, x, wrt) <= 2
+    return _degree_bound(f, x, wrt, 2) <= 2
 end
 
 """
@@ -199,5 +198,5 @@ false
 function isautonomous(f, x...; wrt = length(x))
     # With no arguments there is nothing the output could depend on: vacuously autonomous.
     isempty(x) && return true
-    return _degree_bound(f, x, wrt) == 0
+    return _degree_bound(f, x, wrt, 0) == 0
 end

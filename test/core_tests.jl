@@ -351,6 +351,20 @@ end
 # `t * 0` is genuinely independent but not certified (no cancellation modeling): conservative.
 @test !isautonomous((u, p, t) -> u[1] + t * 0.0, [1.0], [2.0], 0.0)
 @test !isautonomous((u, p, t) -> t > 0 ? u[1] : -u[1], [1.0], [2.0], 1.0)
+@test isautonomous(() -> 1.0)
+
+struct CountDegreeBranchChecks
+    checks::Ref{Int}
+end
+(::CountDegreeBranchChecks)(x) = x^3
+FunctionProperties.is_leaf(f::CountDegreeBranchChecks, ::Float64) = (f.checks[] += 1; false)
+let degree_rhs = CountDegreeBranchChecks(Ref(0))
+    @test !islinear(degree_rhs, 1.0)
+    @test !isquadratic(degree_rhs, 1.0)
+    @test !isautonomous(degree_rhs, 1.0)
+    @test degree_rhs.checks[] == 0
+    @test_throws ArgumentError islinear(degree_rhs, 1.0; wrt = 2)
+end
 
 # `issmooth`: certified composition of real-analytic primitives on the domain interior.
 @test issmooth((u, p, t) -> exp(u[1]) * sin(t), [1.0], nothing, 0.0)
